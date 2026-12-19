@@ -19,6 +19,8 @@ It's intended for the cases when telemt is self-installed and is located behind 
 - Generate `tg://webproxy` links for users
 - Manual refresh and auto-refresh (5s / 10s / 30s / 60s)
 
+App is written on FastAPI for high performance.
+
 ## Architecture
 
 ```
@@ -98,6 +100,9 @@ server {
     }
 }
 ```
+[!WARNING]
+> PATCH /v1/config?reload=instant returns 202 Accepted, which only means "the operation has been accepted," not that "activation > is complete". After accepting, Telemt needs to go through `preparing` → `activating` → `succeeded`, and this process is asynchronous.
+> That's why add/delete operations can take **tens of seconds**.
 
 ## Telemt Configuration Requirements
 

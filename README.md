@@ -100,9 +100,6 @@ server {
     }
 }
 ```
-> [!WARNING]
-> PATCH /v1/config?reload=instant returns 202 Accepted, which only means "the operation has been accepted," not that "activation > is complete". After accepting, Telemt needs to go through `preparing` → `activating` → `succeeded`, and this process is asynchronous.\
-> That's why add/delete operations can take **tens of seconds**.
 
 ## Telemt Configuration Requirements
 
@@ -125,6 +122,10 @@ Important notes:
   chown -R 65532:65532 /path/to/telemt-config
   ```
 - `whitelist` must include the manager container's network (e.g. `172.21.0.0/24`) and `127.0.0.1/32`.
+
+> [!WARNING]
+> PATCH /v1/config?reload=instant returns 202 Accepted, which only means "the operation has been accepted," not that "activation > is complete". After accepting, Telemt needs to go through `preparing` → `activating` → `succeeded`, and this process is asynchronous.\
+> That's why add/delete operations can take **tens of seconds**.
 
 ## HTTP API
 

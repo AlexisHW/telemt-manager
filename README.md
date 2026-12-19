@@ -3,6 +3,12 @@
 A lightweight web UI for managing users of a [Telemt](https://github.com/telemt/telemt) WEB proxy instance through its Control API.
 It's intended for the cases when telemt is self-installed and is located behind a custom reverse proxy, and other panels like MTproxyL or MTProxyMax **can't manage it**.
 
+<p align="left">
+  <a href="ui.png">
+    <img src="ui.png" alt="Telemt Manager UI" width="640">
+  </a>
+</p>
+
 ## Features
 
 - List all users with traffic, quota, connection count, and active IP count

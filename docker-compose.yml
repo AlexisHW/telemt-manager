@@ -1,0 +1,23 @@
+services:
+  manager:
+    image: alexishw/telemt-manager:1.0
+    container_name: telemt-manager
+    restart: unless-stopped
+    networks: [telemt]
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TELEMT_URL: "http://telemt:19091"
+      TELEMT_AUTH: "your-actual-token"
+      TELEMT_WEB_HOST: "ai-dic.ipnets.ru"
+      TELEMT_WEB_BASE_PATH: ""
+      TELEMT_SECRET_MODE: "dd"
+    depends_on:
+      telemt:
+        condition: service_healthy
+
+networks:
+  telemt:
+    name: telemt
+    driver: bridge
+    external: true

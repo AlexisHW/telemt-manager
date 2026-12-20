@@ -41,6 +41,9 @@ Browser ──HTTPS──▶ Nginx (TLS) ──HTTP──▶ manager:8000 ──
 | `TELEMT_WEB_BASE_PATH` | `""` | Base path for WEB links. If empty, resolved from the first `web.vhosts` entry. |
 | `TELEMT_SECRET_MODE` | `dd` | Secret mode used when building WEB links (`dd` or `plain`). |
 
+## Docker images
+Ready docker images can be taken from [GitHub](https://hub.docker.com/repository/docker/alexishw/telemt-manager/general)
+
 ## Docker Compose Example
 
 ```yaml
